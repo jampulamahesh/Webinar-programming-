@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/learn.dev — Learn to Code</title>
+<meta name="description" content="Learn Python, Java, JavaScript, HTML, CSS, C, C++, SQL, AI, Machine Learning and Data Science with hands-on lessons and code you can try in the browser.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3C8C6E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="learn.dev">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<style>
+/* ============================================================
+   ~/learn.dev — stylesheet
+   Design: code-editor chrome. Tabs = languages, sidebar = file
+   tree of topics, content = editor pane, footer strip = console.
+   ============================================================ */
+
+:root {
+  --paper: #EDEFEA;
+  --panel: #FFFFFF;
+  --ink: #171A1C;
+  --ink-soft: #565F5C;
+  --line: #D7DAD2;
+  --accent: #3C8C6E;
+  --accent-soft: #E4EFE9;
+  --warn: #D98A3D;
+  --radius: 10px;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shadow: 0 1px 2px rgba(23,26,28,0.04), 0 8px 24px rgba(23,26,28,0.06);
+  color-scheme: light;
+}
+
+html.dark {
+  --paper: #101512;
+  --panel: #161D19;
+  --ink: #EAF1EC;
+  --ink-soft: #8FA098;
+  --line: #263229;
+  --accent: #57C79A;
+  --accent-soft: #1B2B23;
+  --warn: #E7A55C;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px rgba(0,0,0,0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+  position: relative;
+}
+
+/* premium ambient background mesh */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(60,140,110,0.14), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(90,79,207,0.12), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(201,162,39,0.09), transparent 45%);
+}
+html.dark body::before {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(87,199,154,0.13), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(120,110,255,0.11), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(231,165,92,0.07), transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Top chrome ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+}
+.icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  min-width: 160px;
+}
+.search-trigger kbd {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  background: var(--panel);
+}
+
+/* editor tab bar */
+.tabbar {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 0 10px;
+  scrollbar-width: thin;
+}
+.tabbar::-webkit-scrollbar { height: 4px; }
+.tabbar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  flex: none;
+  opacity: 0;
+  animation: tab-in 0.35s ease forwards;
+}
+.tab:hover { color: var(--ink); background: var(--paper); }
+.tab.active { color: var(--ink); border-bottom-color: var(--tab-color, var(--accent)); font-weight: 600; }
+.tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tab-color, var(--accent)); flex: none; }
+
+@keyframes tab-in { from { opacity: 0; transform: translateY(-4px);} to { opacity: 1; transform: translateY(0);} }
+
+/* ---------- Layout shell ---------- */
+
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 96px); }
+
+.sidebar {
+  border-right: 1px solid var(--line);
+  padding: 18px 14px;
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+.sidebar-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: 0 0 10px 4px;
+}
+.tree-lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 7px 8px;
+  border-radius: 6px;
+}
+.tree-lang:hover { background: var(--paper); }
+.tree-lang.active { background: var(--accent-soft); font-weight: 600; }
+.tree-lang .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.tree-lang .ext { margin-left: auto; color: var(--ink-soft); font-size: 11px; }
+
+.tree-topics { margin: 4px 0 12px 22px; padding-left: 10px; border-left: 1px dashed var(--line); }
+.tree-topic {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+.tree-topic:hover { color: var(--ink); background: var(--paper); }
+.tree-topic.active { color: var(--accent); font-weight: 600; }
+
+main.content { padding: 28px clamp(16px, 4vw, 40px) 60px; min-width: 0; }
+
+/* ---------- Home / hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 40px);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(60,140,110,0.04);
+  margin-bottom: 28px;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -15%;
+  width: 55%;
+  height: 170%;
+  background: radial-gradient(circle, rgba(60,140,110,0.10), transparent 70%);
+  pointer-events: none;
+}
+html.dark .hero::after { background: radial-gradient(circle, rgba(87,199,154,0.10), transparent 70%); }
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin: 0 0 10px;
+  position: relative;
+}
+.hero h1 {
+  font-family: var(--sans);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  max-width: 16ch;
+  position: relative;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 {
+    background: linear-gradient(135deg, var(--ink) 20%, var(--accent) 150%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.hero p.lede { color: var(--ink-soft); max-width: 52ch; font-size: 15.5px; margin: 0 0 22px; }
+
+.terminal {
+  background: var(--ink);
+  color: #C8F0D8;
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 14px;
+  overflow: hidden;
+  max-width: 480px;
+}
+html.dark .terminal { background: #0A0F0C; }
+.terminal-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+.terminal-bar span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+.terminal-line { white-space: pre; min-height: 1.4em; }
+.terminal-caret { display: inline-block; width: 7px; height: 15px; background: #C8F0D8; margin-left: 2px; vertical-align: -2px; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.cta-row { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+
+.grid-label { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 12px; }
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+.lang-card {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  border-top: 3px solid var(--card-color, var(--accent));
+}
+.lang-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--card-color, var(--accent)); }
+.lang-card .file-row { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+.lang-card .file-row .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--card-color, var(--accent)); }
+.lang-card h3 { margin: 0 0 6px; font-size: 17px; }
+.lang-card p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+
+/* ---------- Language page ---------- */
+
+.breadcrumb { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); margin-bottom: 14px; }
+.breadcrumb b { color: var(--ink); }
+
+.page-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 8px; flex-wrap: wrap; }
+.page-head h1 { margin: 0; font-size: clamp(24px, 3.5vw, 34px); }
+.lang-badge { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; background: var(--card-color, var(--accent)); color: #fff; }
+.page-tagline { color: var(--ink-soft); margin: 6px 0 22px; max-width: 60ch; }
+
+.subtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 22px; flex-wrap: wrap; }
+.subtab {
+  background: none; border: none;
+  padding: 9px 4px; margin-right: 18px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+}
+.subtab.active { color: var(--ink); border-bottom-color: var(--card-color, var(--accent)); }
+.subtab:hover { color: var(--ink); }
+
+.panel { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); }
+.panel-pad { padding: 22px clamp(16px, 3vw, 26px); }
+
+.topic-group + .topic-group { margin-top: 26px; }
+.topic-group h4 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 12px; }
+.topic {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.topic h5 { margin: 0 0 4px; font-size: 15px; }
+.topic p { margin: 0 0 10px; color: var(--ink-soft); font-size: 13.5px; }
+
+.code-block { position: relative; background: var(--ink); border-radius: 8px; overflow: hidden; }
+html.dark .code-block { background: #0D1310; }
+.code-block-bar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.5); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.code-block pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.55; color: #E7F6EC; }
+.code-block code { font-family: var(--mono); color: #E7F6EC; }
+.code-block code.hljs { background: transparent; }
+.copy-btn {
+  margin-left: auto;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #fff;
+  border-radius: 5px;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  font-family: var(--mono);
+}
+.copy-btn:hover { background: rgba(255,255,255,0.16); }
+
+/* try it console */
+.console-wrap textarea {
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  background: var(--ink);
+  color: #E7F6EC;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 14px 16px;
+}
+html.dark .console-wrap textarea { background: #0D1310; }
+.console-toolbar { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: var(--paper); border: 1px solid var(--line); border-top: none; }
+.console-toolbar .hint { font-size: 11.5px; color: var(--ink-soft); font-family: var(--mono); }
+.run-btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; }
+.output {
+  margin-top: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  min-height: 44px;
+  white-space: pre-wrap;
+}
+.output.has-content { color: var(--ink); }
+
+.tips-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tips-list li {
+  display: flex; gap: 10px;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.tips-list li .flag { font-family: var(--mono); font-size: 11px; color: var(--warn); flex: none; font-weight: 700; }
+
+/* progress */
+.progress-wrap { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; }
+.progress-track { flex: 1; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+.progress-text { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); white-space: nowrap; }
+.topic-check { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+.topic-check input { accent-color: var(--accent); }
+
+/* practice items (exercises + projects) */
+.practice-item { padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--line); }
+.practice-item:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+.practice-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.practice-head h5 { margin: 0; font-size: 16px; }
+.practice-badge { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; color: #fff; font-family: var(--mono); font-weight: 600; }
+.practice-prompt { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 14px; line-height: 1.55; }
+.solution-toggle { margin-top: 12px; }
+.solution-toggle summary { cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; list-style: none; }
+.solution-toggle summary::-webkit-details-marker { display: none; }
+.solution-toggle summary::before { content: "▸ "; }
+.solution-toggle[open] summary::before { content: "▾ "; }
+.solution-toggle .code-block { margin-top: 10px; }
+
+/* live preview iframes (html/css try-it) */
+.preview-frame { width: 100%; height: 220px; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; }
+
+/* video embed */
+.video-embed { margin-top: 4px; }
+.video-frame { position: relative; width: 100%; padding-top: 56.25%; border-radius: 10px; overflow: hidden; background: var(--ink); box-shadow: var(--shadow); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.video-caption { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); margin: 8px 0 0; }
+.video-caption span { opacity: 0.8; }
+
+/* quiz */
+.quiz-q { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+.quiz-q p.qtext { font-weight: 600; margin: 0 0 10px; font-size: 14px; }
+.quiz-opts { display: grid; gap: 8px; }
+.quiz-opt {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.quiz-opt.wrong { border-color: #C0503F; background: rgba(192,80,63,0.08); }
+.quiz-score { font-family: var(--mono); font-size: 13px; margin-top: 4px; color: var(--ink-soft); }
+
+/* ---------- Command palette ---------- */
+
+.palette-overlay {
+  position: fixed; inset: 0; background: rgba(10,12,11,0.5);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 12vh; z-index: 100;
+}
+.palette-overlay[hidden] { display: none; }
+.palette {
+  width: min(560px, 92vw);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+.palette input {
+  width: 100%; border: none; border-bottom: 1px solid var(--line);
+  padding: 16px 18px; font-size: 15px; font-family: var(--mono);
+  background: transparent; color: var(--ink);
+}
+.palette-results { max-height: 340px; overflow-y: auto; padding: 6px; }
+.palette-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; text-align: left; background: none; border: none;
+  padding: 10px 12px; border-radius: 7px; color: var(--ink);
+}
+.palette-item:hover, .palette-item.sel { background: var(--accent-soft); }
+.palette-item .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.palette-item .meta { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+.palette-empty { padding: 24px; text-align: center; color: var(--ink-soft); font-size: 13px; }
+
+/* ---------- Footer ---------- */
+
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static; height: auto; width: 100%;
+    border-right: none; border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .sidebar.open { display: block; }
+  .search-trigger { min-width: 0; flex: 1; }
+  .search-trigger span.label { display: none; }
+}
+
+@media (max-width: 520px) {
+  .brand span.full { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="full">~/learn.dev</span>
+    </div>
+    <button class="search-trigger" id="searchTrigger" aria-label="Search topics">
+      <span>🔍</span><span class="label">Search topics…</span><kbd>/</kbd>
+    </button>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="sidebarToggle" title="Toggle topic list" aria-label="Toggle topic list">☰</button>
+      <button class="icon-btn" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+  <nav class="tabbar" id="tabbar" aria-label="Languages"></nav>
+</div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <p class="sidebar-label">// languages/</p>
+    <div id="sidebarTree"></div>
+  </aside>
+
+  <main class="content" id="content"></main>
+</div>
+
+<footer class="site-footer">
+  <span>~/learn.dev — practice code, don't just read it.</span>
+  <span id="footerProgress"></span>
+</footer>
+
+<div class="palette-overlay" id="paletteOverlay" hidden>
+  <div class="palette">
+    <input type="text" id="paletteInput" placeholder="Search lessons — e.g. &quot;loops&quot;, &quot;pointers&quot;, &quot;flexbox&quot;…" autocomplete="off">
+    <div class="palette-results" id="paletteResults"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+/* ============================================================
+   ~/learn.dev — content data
+   topics: lessons | exercises: checkable practice | projects: briefs
+   ============================================================ */
+
+const LANGUAGES = [
+  {
+    id: "python",
+    video: { videoId: "rfscVS0vtbw", title: "Learn Python - Full Course for Beginners", channel: "freeCodeCamp.org" },
+    name: "Python",
+    file: "hello.py",
+    color: "#3572A5",
+    tagline: "Readable, batteries-included, everywhere in data & automation.",
+    intro: "Python is a high-level, dynamically-typed language prized for readable syntax. It powers web backends, data science, automation scripts, and machine learning pipelines — often the first language people learn because so little stands between an idea and running code.",
+    hello: 'print("Hello, World!")',
+    topics: [
+      { level: "Basics", title: "Variables & Data Types", desc: "Python infers types automatically — no declarations needed.",
+        code: 'name = "Ada"\nage = 36\nis_coder = True\nprint(f"{name} is {age} years old")' },
+      { level: "Basics", title: "Lists & Loops", desc: "Iterate over collections directly with for loops.",
+        code: 'fruits = ["apple", "banana", "mango"]\nfor fruit in fruits:\n    print(fruit.upper())' },
+      { level: "Basics", title: "Strings & Slicing", desc: "Strings are immutable sequences you can slice by index range.",
+        code: 'name = "Python"\nprint(name[0:3])      # Pyt\nprint(name[-3:])      # hon\nprint(name.lower())   # python' },
+      { level: "Intermediate", title: "Functions & Defaults", desc: "Functions can have default argument values.",
+        code: 'def greet(name, greeting="Hello"):\n    return f"{greeting}, {name}!"\n\nprint(greet("Ada"))' },
+      { level: "Intermediate", title: "Dictionaries & Comprehensions", desc: "Build maps concisely with comprehensions.",
+        code: 'squares = {n: n * n for n in range(1, 6)}\nprint(squares[4])  # 16' },
+      { level: "Intermediate", title: "Exception Handling", desc: "Catch errors gracefully instead of crashing the program.",
+        code: 'try:\n    x = int("abc")\nexcept ValueError:\n    print("That\'s not a number!")\nfinally:\n    print("Done trying.")' },
+      { level: "Advanced", title: "Classes & Inheritance", desc: "Subclasses override parent behavior.",
+        code: 'class Animal:\n    def speak(self):\n        return "..."\n\nclass Dog(Animal):\n    def speak(self):\n        return "Woof!"\n\nprint(Dog().speak())' },
+      { level: "Advanced", title: "Decorators", desc: "Wrap a function to add behavior without changing it.",
+        code: 'def logger(fn):\n    def wrapper(*args):\n        print(f"Calling {fn.__name__}")\n        return fn(*args)\n    return wrapper\n\n@logger\ndef add(a, b):\n    return a + b' },
+      { level: "Advanced", title: "Lambda, Map & Filter", desc: "Small anonymous functions, often paired with map/filter.",
+        code: 'nums = [1, 2, 3, 4, 5]\ndoubled = list(map(lambda n: n * 2, nums))\nevens = list(filter(lambda n: n % 2 == 0, nums))\nprint(doubled, evens)' },
+    ],
+    tips: [
+      "Indentation is not a style choice — it's Python's block syntax. Mixing tabs and spaces will crash your program.",
+      "Use snake_case for variables and functions; it's the community standard (PEP 8).",
+      "f-strings (f\"...\") are faster and more readable than .format() or % formatting.",
+      "Watch out for mutable default arguments — def f(x=[]) reuses the same list across every call.",
+    ],
+    quiz: [
+      { q: "How does Python mark a block of code (like inside a for loop)?", options: ["Curly braces {}", "Indentation", "BEGIN/END keywords", "Semicolons"], answer: 1 },
+      { q: "What does f\"{name}\" do?", options: ["Formats a file", "Embeds a variable in a string", "Defines a function", "Rounds a float"], answer: 1 },
+      { q: "Which keyword defines a function in Python?", options: ["func", "function", "def", "fn"], answer: 2 },
+    ],
+    exercises: [
+      { title: "Sum Two Numbers", level: "Easy",
+        prompt: "Write a function add(a, b) that returns the sum, then print add(4, 5).",
+        starter: 'def add(a, b):\n    # your code here\n    pass\n\nprint(add(4, 5))',
+        expected: "9",
+        solution: 'def add(a, b):\n    return a + b\n\nprint(add(4, 5))' },
+      { title: "Reverse a String", level: "Easy",
+        prompt: "Write a function reverse(s) that returns the string backwards using slicing, then print reverse(\"hello\").",
+        starter: 'def reverse(s):\n    # your code here\n    pass\n\nprint(reverse("hello"))',
+        expected: "olleh",
+        solution: 'def reverse(s):\n    return s[::-1]\n\nprint(reverse("hello"))' },
+      { title: "FizzBuzz", level: "Medium",
+        prompt: "Print numbers 1 to 15. For multiples of 3 print 'Fizz', for multiples of 5 print 'Buzz', for both print 'FizzBuzz'.",
+        starter: 'for i in range(1, 16):\n    # your code here\n    print(i)',
+        expected: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+        solution: 'for i in range(1, 16):\n    if i % 15 == 0:\n        print("FizzBuzz")\n    elif i % 3 == 0:\n        print("Fizz")\n    elif i % 5 == 0:\n        print("Buzz")\n    else:\n        print(i)' },
+    ],
+    projects: [
+      { title: "Number Guessing Game", level: "Beginner",
+        description: "Build a console game where the computer picks a random number and the player keeps guessing until they get it right, with hints along the way.",
+        features: ["Use random.randint() to pick a secret number", "Loop until the guess is correct", "Print 'Too high' or 'Too low' hints", "Count and display the number of attempts at the end"],
+        starter: 'import random\n\nsecret = random.randint(1, 100)\nattempts = 0\n\nwhile True:\n    guess = int(input("Guess a number (1-100): "))\n    attempts += 1\n    # add your comparison logic here' },
+      { title: "Console To-Do List", level: "Intermediate",
+        description: "A menu-driven app that lets a user add, view, and remove tasks from a list while the program keeps running.",
+        features: ["Store tasks in a list", "Menu with add / view / remove / quit options", "Loop until the user chooses quit", "Handle invalid menu choices gracefully"],
+        starter: 'tasks = []\n\nwhile True:\n    print("1. Add  2. View  3. Remove  4. Quit")\n    choice = input("Choose: ")\n    # add your menu logic here' },
+    ],
+  },
+  {
+    id: "java",
+    video: { videoId: "xk4_1vDrzzo", title: "Java Full Course for Beginners", channel: "Bro Code (freeCodeCamp.org)" },
+    name: "Java",
+    file: "Main.java",
+    color: "#B07219",
+    tagline: "Statically typed, portable, the backbone of enterprise systems.",
+    intro: "Java runs on the JVM, giving it 'write once, run anywhere' portability. Its strict static typing and mature tooling make it a mainstay for enterprise backends, Android apps, and large codebases where structure matters more than speed of writing.",
+    hello: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n    }\n}',
+    topics: [
+      { level: "Basics", title: "Variables & Types", desc: "Every variable has an explicit, fixed type.",
+        code: 'String name = "Ada";\nint age = 36;\nboolean isCoder = true;\nSystem.out.println(name + " is " + age);' },
+      { level: "Basics", title: "Arrays & Loops", desc: "Use a for-each loop to walk an array.",
+        code: 'String[] fruits = {"apple", "banana", "mango"};\nfor (String fruit : fruits) {\n    System.out.println(fruit.toUpperCase());\n}' },
+      { level: "Basics", title: "Switch Statements", desc: "A cleaner alternative to long if-else chains.",
+        code: 'int day = 3;\nswitch (day) {\n    case 1: System.out.println("Mon"); break;\n    case 2: System.out.println("Tue"); break;\n    default: System.out.println("Other");\n}' },
+      { level: "Intermediate", title: "Methods & Overloading", desc: "Two methods can share a name if their parameters differ.",
+        code: 'static int add(int a, int b) { return a + b; }\nstatic double add(double a, double b) { return a + b; }' },
+      { level: "Intermediate", title: "ArrayLists & Generics", desc: "ArrayList grows dynamically, unlike a plain array.",
+        code: 'List<String> names = new ArrayList<>();\nnames.add("Ada");\nnames.add("Grace");\nSystem.out.println(names.get(0));' },
+      { level: "Intermediate", title: "Static vs Instance", desc: "static members belong to the class itself, not any one object.",
+        code: 'class Counter {\n    static int total = 0;\n    Counter() { total++; }\n}\nnew Counter();\nnew Counter();\nSystem.out.println(Counter.total); // 2' },
+      { level: "Advanced", title: "Classes & Interfaces", desc: "Interfaces define a contract that classes implement.",
+        code: 'interface Shape { double area(); }\n\nclass Circle implements Shape {\n    double r;\n    Circle(double r) { this.r = r; }\n    public double area() { return Math.PI * r * r; }\n}' },
+      { level: "Advanced", title: "Exception Handling", desc: "try/catch/finally keeps errors from crashing the program.",
+        code: 'try {\n    int x = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println("Can\'t divide by zero!");\n} finally {\n    System.out.println("Done.");\n}' },
+      { level: "Advanced", title: "Collections: HashMap", desc: "Store key-value pairs with fast lookup.",
+        code: 'Map<String, Integer> ages = new HashMap<>();\nages.put("Ada", 36);\nages.put("Grace", 42);\nSystem.out.println(ages.get("Ada"));' },
+    ],
+    tips: [
+      "Every .java file's public class name must match the file name exactly.",
+      "Java is statically typed — a variable's type is fixed once declared.",
+      "Use == for primitives but .equals() for comparing objects like Strings.",
+      "Use try-with-resources to auto-close files and connections, avoiding leaks.",
+    ],
+    quiz: [
+      { q: "What must match the public class name in a Java file?", options: ["The package name", "The file name", "The main method", "Nothing"], answer: 1 },
+      { q: "Which compares String contents correctly?", options: ["==", ".equals()", "===", "compareTo() only"], answer: 1 },
+      { q: "What runs a Java program's entry point?", options: ["start()", "run()", "main()", "init()"], answer: 2 },
+    ],
+    exercises: [
+      { title: "Sum Two Numbers", level: "Easy",
+        prompt: "Complete the add method so it returns the sum, then print add(4, 5).",
+        starter: 'public class Main {\n    static int add(int a, int b) {\n        // your code here\n        return 0;\n    }\n    public static void main(String[] args) {\n        System.out.println(add(4, 5));\n    }\n}',
+        expected: "9",
+        solution: 'public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n    public static void main(String[] args) {\n        System.out.println(add(4, 5));\n    }\n}' },
+      { title: "Check Even or Odd", level: "Easy",
+        prompt: "Complete isEven so it returns true for even numbers, then print isEven(7).",
+        starter: 'public class Main {\n    static boolean isEven(int n) {\n        // your code here\n        return false;\n    }\n    public static void main(String[] args) {\n        System.out.println(isEven(7));\n    }\n}',
+        expected: "false",
+        solution: 'public class Main {\n    static boolean isEven(int n) {\n        return n % 2 == 0;\n    }\n    public static void main(String[] args) {\n        System.out.println(isEven(7));\n    }\n}' },
+      { title: "Count Vowels", level: "Medium",
+        prompt: "Count the vowels in \"Programming\" and print the count.",
+        starter: 'public class Main {\n    public static void main(String[] args) {\n        String word = "Programming";\n        int count = 0;\n        // loop through word and count vowels\n        System.out.println(count);\n    }\n}',
+        expected: "3",
+        solution: 'public class Main {\n    public static void main(String[] args) {\n        String word = "Programming";\n        int count = 0;\n        for (char c : word.toLowerCase().toCharArray()) {\n            if ("aeiou".indexOf(c) != -1) count++;\n        }\n        System.out.println(count);\n    }\n}' },
+    ],
+    projects: [
+      { title: "Simple Calculator", level: "Beginner",
+        description: "A console calculator that takes two numbers and an operator, then prints the result.",
+        features: ["Read two numbers and an operator with Scanner", "Use a switch statement for +, -, *, /", "Handle division by zero", "Loop so the user can do multiple calculations"],
+        starter: 'import java.util.Scanner;\n\npublic class Calculator {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // read numbers and operator, then compute\n    }\n}' },
+      { title: "Student Grade Tracker", level: "Intermediate",
+        description: "Store a list of student scores and report the class average, highest, and lowest.",
+        features: ["Use an ArrayList<Integer> for scores", "Compute average, max, and min", "Print a simple letter grade for the average", "Add a few sample students to start"],
+        starter: 'import java.util.ArrayList;\n\npublic class GradeTracker {\n    public static void main(String[] args) {\n        ArrayList<Integer> scores = new ArrayList<>();\n        // add scores and compute stats here\n    }\n}' },
+    ],
+  },
+  {
+    id: "javascript",
+    video: { videoId: "jS4aFq5-91M", title: "JavaScript Programming - Full Course", channel: "freeCodeCamp.org" },
+    name: "JavaScript",
+    file: "app.js",
+    color: "#C9A227",
+    tagline: "The language of the browser — and, with Node, the server too.",
+    intro: "JavaScript is the only language that runs natively in every web browser, making it essential for interactive front-ends. With Node.js it also runs servers, CLIs, and even desktop apps — one language across the entire stack.",
+    hello: 'console.log("Hello, World!");',
+    topics: [
+      { level: "Basics", title: "Variables: let & const", desc: "const for values that don't get reassigned, let otherwise.",
+        code: 'let name = "Ada";\nconst age = 36;\nconsole.log(`${name} is ${age} years old`);' },
+      { level: "Basics", title: "Arrays & Loops", desc: "Array methods like forEach avoid manual index tracking.",
+        code: 'const fruits = ["apple", "banana", "mango"];\nfruits.forEach(f => console.log(f.toUpperCase()));' },
+      { level: "Basics", title: "Template Literals & Strings", desc: "Backticks allow embedded expressions and easy formatting.",
+        code: 'const name = "Ada";\nconsole.log(`Hello, ${name.toUpperCase()}!`);\nconsole.log("  trim me  ".trim());' },
+      { level: "Intermediate", title: "Arrow Functions", desc: "A shorter function syntax with lexical this.",
+        code: 'const greet = (name, greeting = "Hello") => `${greeting}, ${name}!`;\nconsole.log(greet("Ada"));' },
+      { level: "Intermediate", title: "Objects & Destructuring", desc: "Pull fields straight out of an object.",
+        code: 'const user = { name: "Ada", role: "Engineer" };\nconst { name, role } = user;\nconsole.log(name, role);' },
+      { level: "Intermediate", title: "map / filter / reduce", desc: "Transform arrays without writing manual loops.",
+        code: 'const nums = [1, 2, 3, 4, 5];\nconst doubled = nums.map(n => n * 2);\nconst evens = nums.filter(n => n % 2 === 0);\nconst total = nums.reduce((sum, n) => sum + n, 0);\nconsole.log(doubled, evens, total);' },
+      { level: "Advanced", title: "Promises & Async/Await", desc: "Write asynchronous code that reads top-to-bottom.",
+        code: 'async function getUser() {\n    const res = await fetch("/api/user");\n    return res.json();\n}' },
+      { level: "Advanced", title: "Closures", desc: "An inner function remembers variables from its outer scope.",
+        code: 'function counter() {\n    let count = 0;\n    return () => ++count;\n}\nconst next = counter();\nconsole.log(next(), next()); // 1 2' },
+      { level: "Advanced", title: "DOM Manipulation Basics", desc: "Select and change elements on the page.",
+        code: 'const btn = document.querySelector("#myBtn");\nbtn.addEventListener("click", () => {\n    document.querySelector("h1").textContent = "Clicked!";\n});' },
+    ],
+    tips: [
+      "Use const by default, let only when reassigning, and avoid var entirely.",
+      "=== compares value AND type; == quietly converts types and causes bugs.",
+      "Arrow functions don't have their own 'this' — they inherit it from the enclosing scope.",
+      "An async function always returns a Promise, even when you return a plain value.",
+    ],
+    quiz: [
+      { q: "Which operator checks both value and type?", options: ["==", "===", "=", "eq()"], answer: 1 },
+      { q: "What does an async function always return?", options: ["undefined", "A Promise", "A callback", "null"], answer: 1 },
+      { q: "Which declaration should you avoid in modern JS?", options: ["const", "let", "var", "function"], answer: 2 },
+    ],
+    exercises: [
+      { title: "Sum Two Numbers", level: "Easy",
+        prompt: "Complete the add function so it returns the sum, then log add(4, 5).",
+        starter: 'function add(a, b) {\n  // your code here\n}\n\nconsole.log(add(4, 5));',
+        expected: "9",
+        solution: 'function add(a, b) {\n  return a + b;\n}\n\nconsole.log(add(4, 5));' },
+      { title: "Reverse a String", level: "Easy",
+        prompt: "Complete reverse so it returns the string backwards, then log reverse(\"hello\").",
+        starter: 'function reverse(s) {\n  // your code here\n}\n\nconsole.log(reverse("hello"));',
+        expected: "olleh",
+        solution: 'function reverse(s) {\n  return s.split("").reverse().join("");\n}\n\nconsole.log(reverse("hello"));' },
+      { title: "Filter Even Numbers", level: "Medium",
+        prompt: "Build an array of only the even numbers from nums, then log it comma-joined.",
+        starter: 'const nums = [1, 2, 3, 4, 5, 6];\n// return a new array with only even numbers\nconst evens = nums;\nconsole.log(evens.join(","));',
+        expected: "2,4,6",
+        solution: 'const nums = [1, 2, 3, 4, 5, 6];\nconst evens = nums.filter(n => n % 2 === 0);\nconsole.log(evens.join(","));' },
+    ],
+    projects: [
+      { title: "Interactive To-Do List", level: "Beginner",
+        description: "A browser to-do list where you can type a task, add it to the page, and remove it by clicking.",
+        features: ["An input box and 'Add' button", "Render tasks as a <ul> list using the DOM", "Click a task (or an 'x') to remove it", "Keep the task array as your source of truth"],
+        starter: 'const input = document.querySelector("#taskInput");\nconst list = document.querySelector("#taskList");\nlet tasks = [];\n\nfunction render() {\n  // rebuild the list from the tasks array\n}' },
+      { title: "Random Color Palette Generator", level: "Intermediate",
+        description: "Generate random hex colors and display them as swatches; clicking one copies the hex code.",
+        features: ["Generate random hex strings", "Render each as a colored div", "Show the hex code as text on each swatch", "Copy to clipboard on click"],
+        starter: 'function randomColor() {\n  // return a random hex color like "#a3f2c1"\n}\n\nfor (let i = 0; i < 5; i++) {\n  console.log(randomColor());\n}' },
+    ],
+  },
+  {
+    id: "html",
+    video: { videoId: "a_iQb1lnAEQ", title: "Learn HTML & CSS - Full Course for Beginners", channel: "freeCodeCamp.org" },
+    name: "HTML",
+    file: "index.html",
+    color: "#C1440E",
+    tagline: "The markup skeleton every web page is built on.",
+    intro: "HTML structures content on the web — headings, paragraphs, links, forms, and media — using nested tags. It doesn't do styling or logic on its own, but it's the foundation CSS and JavaScript build on top of.",
+    hello: '<h1>Hello, World!</h1>',
+    topics: [
+      { level: "Basics", title: "Document Structure", desc: "Every HTML page follows the same basic skeleton.",
+        code: '<!DOCTYPE html>\n<html>\n  <head><title>My Page</title></head>\n  <body>\n    <h1>Hello, World!</h1>\n  </body>\n</html>' },
+      { level: "Basics", title: "Text & Links", desc: "Anchor tags create hyperlinks.",
+        code: '<p>Learn to code with <a href="https://example.com">this site</a>.</p>' },
+      { level: "Basics", title: "Lists", desc: "Group related items as bullet or numbered lists.",
+        code: '<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>' },
+      { level: "Intermediate", title: "Forms & Inputs", desc: "Forms collect user input to submit or process.",
+        code: '<form>\n  <label>Name: <input type="text" name="name"></label>\n  <button type="submit">Send</button>\n</form>' },
+      { level: "Intermediate", title: "Semantic Layout", desc: "Semantic tags describe the role of each region.",
+        code: '<header>...</header>\n<main>\n  <article>...</article>\n</main>\n<footer>...</footer>' },
+      { level: "Intermediate", title: "iframe & Embeds", desc: "Embed another page or media inside yours.",
+        code: '<iframe src="https://example.com" width="300" height="200"></iframe>' },
+      { level: "Advanced", title: "Tables", desc: "Tables lay out tabular data in rows and columns.",
+        code: '<table>\n  <tr><th>Lang</th><th>Year</th></tr>\n  <tr><td>HTML</td><td>1993</td></tr>\n</table>' },
+      { level: "Advanced", title: "Media & Accessibility", desc: "alt text describes images to assistive tech.",
+        code: '<img src="cat.jpg" alt="A sleeping tabby cat">' },
+      { level: "Advanced", title: "Meta Tags & SEO Basics", desc: "Meta tags help search engines and social previews understand your page.",
+        code: '<meta name="description" content="A page about learning to code.">\n<meta property="og:title" content="Learn to Code">' },
+    ],
+    tips: [
+      "HTML describes structure, not appearance — leave styling to CSS.",
+      "Always give images a meaningful alt attribute for accessibility.",
+      "Semantic tags like <nav>, <main>, <article> help screen readers and SEO alike.",
+      "Unclosed tags often still render, but they break parsing in subtle, hard-to-debug ways.",
+    ],
+    quiz: [
+      { q: "What does the alt attribute on <img> do?", options: ["Sets image alignment", "Describes the image for accessibility", "Adds a filter", "Sets image size"], answer: 1 },
+      { q: "Which tag is meant for the main navigation links?", options: ["<main>", "<nav>", "<section>", "<link>"], answer: 1 },
+      { q: "HTML is primarily responsible for:", options: ["Styling", "Structure/content", "Logic", "Animations"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Bio Card", level: "Easy",
+        prompt: "Build a simple bio card: a heading with a name, a short paragraph, and an image with alt text. Watch it render live below.",
+        starter: '<h2>Your Name</h2>\n<p>Write a short bio here.</p>\n<img src="https://placehold.co/100x100" alt="A friendly headshot">',
+        solution: '<h2>Ada Lovelace</h2>\n<p>Mathematician and the first computer programmer.</p>\n<img src="https://placehold.co/100x100" alt="Portrait of Ada Lovelace">' },
+      { title: "Navigation Menu", level: "Easy",
+        prompt: "Build a horizontal navigation menu with 4 links using a ul/li list inside a nav.",
+        starter: '<nav>\n  <ul>\n    <!-- add 4 <li><a> links here -->\n  </ul>\n</nav>',
+        solution: '<nav>\n  <ul>\n    <li><a href="#">Home</a></li>\n    <li><a href="#">About</a></li>\n    <li><a href="#">Projects</a></li>\n    <li><a href="#">Contact</a></li>\n  </ul>\n</nav>' },
+      { title: "Contact Form", level: "Medium",
+        prompt: "Build a form with a name input, an email input, and a submit button.",
+        starter: '<form>\n  <!-- add name and email inputs, plus a submit button -->\n</form>',
+        solution: '<form>\n  <label>Name: <input type="text" name="name"></label><br>\n  <label>Email: <input type="email" name="email"></label><br>\n  <button type="submit">Send</button>\n</form>' },
+    ],
+    projects: [
+      { title: "One-Page Portfolio", level: "Beginner",
+        description: "A single page introducing yourself, with sections for About, Projects, and Contact.",
+        features: ["Semantic sections: header, main, footer", "An About paragraph and a photo placeholder", "A list of 2-3 projects with short descriptions", "A contact section with an email link"],
+        starter: '<header>\n  <h1>Your Name</h1>\n</header>\n<main>\n  <section id="about"><!-- about you --></section>\n  <section id="projects"><!-- your projects --></section>\n</main>\n<footer><!-- contact info --></footer>' },
+      { title: "Recipe Page", level: "Beginner",
+        description: "A structured page for a favorite recipe with an ingredients list and numbered steps.",
+        features: ["A heading with the recipe name", "An unordered list of ingredients", "An ordered list of preparation steps", "An image of the finished dish with alt text"],
+        starter: '<h1>Recipe Name</h1>\n<h2>Ingredients</h2>\n<ul><!-- list ingredients --></ul>\n<h2>Steps</h2>\n<ol><!-- list steps --></ol>' },
+    ],
+  },
+  {
+    id: "css",
+    video: { videoId: "a_iQb1lnAEQ", title: "Learn HTML & CSS - Full Course for Beginners", channel: "freeCodeCamp.org" },
+    name: "CSS",
+    file: "style.css",
+    color: "#3A5FCD",
+    tagline: "Colors, layout, and motion for everything HTML describes.",
+    intro: "CSS controls how HTML looks — color, spacing, typography, responsive layout, and animation. Modern CSS features like Flexbox and Grid make it possible to build complex, responsive layouts with very little code.",
+    hello: 'h1 { color: teal; text-align: center; }',
+    previewHtml: '<h1>Hello, World!</h1>',
+    topics: [
+      { level: "Basics", title: "Selectors & Colors", desc: "Target elements and set their appearance.",
+        code: 'h1 {\n  color: #2965F1;\n  font-size: 2rem;\n}' },
+      { level: "Basics", title: "The Box Model", desc: "Every element is a box: content, padding, border, margin.",
+        code: '.card {\n  padding: 16px;\n  margin: 8px;\n  border: 1px solid #ccc;\n}' },
+      { level: "Basics", title: "Positioning", desc: "Control how an element sits relative to normal flow.",
+        code: '.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}' },
+      { level: "Intermediate", title: "Flexbox", desc: "Arrange items in a single row or column.",
+        code: '.row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}' },
+      { level: "Intermediate", title: "Grid", desc: "Lay elements out in two dimensions.",
+        code: '.layout {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n  gap: 16px;\n}' },
+      { level: "Intermediate", title: "Pseudo-classes & Elements", desc: "Style states and generated content without extra markup.",
+        code: 'a:hover { color: teal; }\np::first-letter { font-size: 2em; }' },
+      { level: "Advanced", title: "Transitions & Animation", desc: "Animate a property change smoothly over time.",
+        code: '.button {\n  transition: transform 0.2s ease;\n}\n.button:hover {\n  transform: scale(1.05);\n}' },
+      { level: "Advanced", title: "Custom Properties", desc: "Reusable variables defined once, used anywhere.",
+        code: ':root { --accent: #3A5FCD; }\n.title { color: var(--accent); }' },
+      { level: "Advanced", title: "Media Queries", desc: "Apply different styles depending on screen size.",
+        code: '@media (max-width: 600px) {\n  .sidebar { display: none; }\n}' },
+    ],
+    tips: [
+      "Specificity, not source order, usually decides which rule wins — an ID beats ten classes.",
+      "Flexbox is for one-dimensional layout; Grid is for two-dimensional layout.",
+      "rem scales with the root font size, px doesn't — prefer rem for accessible, resizable text.",
+      "box-sizing: border-box makes padding and border count inside the declared width.",
+    ],
+    quiz: [
+      { q: "Which layout model is best for a two-dimensional grid of cards?", options: ["Flexbox", "CSS Grid", "Float", "Table"], answer: 1 },
+      { q: "What does box-sizing: border-box do?", options: ["Adds a border to every box", "Includes padding/border inside the declared width", "Removes margins", "Centers content"], answer: 1 },
+      { q: "Which unit scales with the root font size?", options: ["px", "rem", "vh", "pt"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Style a Button", level: "Easy",
+        prompt: "Style .btn with a blue background, white text, and rounded corners. Add a :hover effect that darkens it. Watch it render live below.",
+        starter: '.btn {\n  /* your styles here */\n}\n\n.btn:hover {\n  /* your hover styles here */\n}',
+        previewHtml: '<button class="btn">Click me</button>',
+        solution: '.btn {\n  background: #2965F1;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  padding: 10px 18px;\n  font-size: 14px;\n}\n\n.btn:hover {\n  background: #1e4fc4;\n}' },
+      { title: "Center a Box", level: "Medium",
+        prompt: "Use Flexbox on .container to center .box both horizontally and vertically.",
+        starter: '.container {\n  height: 200px;\n  border: 1px dashed #999;\n  /* add flexbox centering here */\n}\n.box {\n  width: 60px;\n  height: 60px;\n  background: #3A5FCD;\n}',
+        previewHtml: '<div class="container"><div class="box"></div></div>',
+        solution: '.container {\n  height: 200px;\n  border: 1px dashed #999;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.box {\n  width: 60px;\n  height: 60px;\n  background: #3A5FCD;\n}' },
+      { title: "Responsive Text", level: "Medium",
+        prompt: "Make .title shrink its font-size on narrow screens using a media query (resize won't show in this preview, but write the rule).",
+        starter: '.title {\n  font-size: 3rem;\n}\n\n/* add a media query below for max-width: 600px */',
+        previewHtml: '<p class="title">Responsive text</p>',
+        solution: '.title {\n  font-size: 3rem;\n}\n\n@media (max-width: 600px) {\n  .title { font-size: 1.5rem; }\n}' },
+    ],
+    projects: [
+      { title: "Responsive Card Grid", level: "Intermediate",
+        description: "Lay out a set of cards in a grid that reflows from 3 columns down to 1 on small screens.",
+        features: ["CSS Grid with repeat() and a media query fallback", "A hover effect that lifts each card", "Consistent spacing with gap", "Test at a narrow width to confirm it stacks"],
+        starter: '.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n@media (max-width: 600px) {\n  .grid { grid-template-columns: 1fr; }\n}' },
+      { title: "Pricing Table", level: "Intermediate",
+        description: "Three pricing plans side by side, with the middle one visually highlighted as 'Popular'.",
+        features: ["Flexbox row of 3 plan cards", "One card styled bigger/bordered as 'Popular'", "A styled button in each card", "Hover effect on the buttons"],
+        starter: '.plans {\n  display: flex;\n  gap: 16px;\n  justify-content: center;\n}\n.plan.popular {\n  border: 2px solid #3A5FCD;\n  transform: scale(1.05);\n}' },
+    ],
+  },
+  {
+    id: "c",
+    video: { videoId: "KJgsSFOSQv0", title: "C Programming Tutorial for Beginners", channel: "freeCodeCamp.org" },
+    name: "C",
+    file: "main.c",
+    color: "#5C6BC0",
+    tagline: "Close to the hardware — the language most other languages are built on.",
+    intro: "C gives direct control over memory and hardware with almost no runtime overhead. It underlies operating systems, embedded firmware, and the runtimes of many higher-level languages — learning it teaches you what's happening beneath the abstractions.",
+    hello: '#include <stdio.h>\nint main() {\n    printf("Hello, World!\\n");\n    return 0;\n}',
+    topics: [
+      { level: "Basics", title: "Variables & printf", desc: "printf formats output using placeholders like %d.",
+        code: '#include <stdio.h>\nint main() {\n    int age = 36;\n    printf("Age: %d\\n", age);\n    return 0;\n}' },
+      { level: "Basics", title: "Loops", desc: "A classic for loop with an index counter.",
+        code: 'for (int i = 0; i < 5; i++) {\n    printf("%d\\n", i);\n}' },
+      { level: "Basics", title: "Strings & string.h", desc: "C strings are char arrays ending in a null terminator.",
+        code: '#include <string.h>\nchar name[20] = "Ada";\nprintf("Length: %lu\\n", strlen(name));\nstrcat(name, "!");' },
+      { level: "Intermediate", title: "Functions", desc: "Functions must declare their return and parameter types.",
+        code: 'int add(int a, int b) {\n    return a + b;\n}' },
+      { level: "Intermediate", title: "Arrays", desc: "A fixed-size, contiguous block of the same type.",
+        code: 'int nums[5] = {1, 2, 3, 4, 5};\nprintf("%d\\n", nums[2]); // 3' },
+      { level: "Intermediate", title: "Recursion", desc: "A function that calls itself to solve a smaller subproblem.",
+        code: 'int factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}' },
+      { level: "Advanced", title: "Pointers", desc: "A pointer stores the memory address of a value.",
+        code: 'int x = 10;\nint *p = &x;\nprintf("%d\\n", *p); // 10' },
+      { level: "Advanced", title: "Structs", desc: "Group related fields into one custom type.",
+        code: 'struct Point { int x, y; };\nstruct Point p1 = {3, 4};\nprintf("%d,%d\\n", p1.x, p1.y);' },
+      { level: "Advanced", title: "File I/O", desc: "Read and write files using FILE pointers.",
+        code: 'FILE *f = fopen("data.txt", "w");\nfprintf(f, "Hello, file!\\n");\nfclose(f);' },
+    ],
+    tips: [
+      "C won't stop you from writing past an array's bounds — you have to check yourself.",
+      "Every pointer you malloc() must eventually be free()'d, or you leak memory.",
+      "An uninitialized local variable holds garbage, not zero — always initialize it.",
+      "Compile with -Wall — most 'mysterious' C bugs show up as warnings first.",
+    ],
+    quiz: [
+      { q: "What does the & operator do in C?", options: ["Bitwise AND only", "Gets the address of a variable", "Dereferences a pointer", "Declares a function"], answer: 1 },
+      { q: "Who is responsible for freeing malloc'd memory?", options: ["The garbage collector", "The OS automatically", "The programmer", "It frees itself"], answer: 2 },
+      { q: "What does printf's %d placeholder format?", options: ["A string", "A float", "An integer", "A character"], answer: 2 },
+    ],
+    exercises: [
+      { title: "Sum Two Numbers", level: "Easy",
+        prompt: "Complete the add function so it returns the sum, then print the result of add(4, 5).",
+        starter: '#include <stdio.h>\n\nint add(int a, int b) {\n    // your code here\n    return 0;\n}\n\nint main() {\n    printf("%d\\n", add(4, 5));\n    return 0;\n}',
+        expected: "9",
+        solution: '#include <stdio.h>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    printf("%d\\n", add(4, 5));\n    return 0;\n}' },
+      { title: "Check Even or Odd", level: "Easy",
+        prompt: "Print \"even\" or \"odd\" depending on whether n is even or odd.",
+        starter: '#include <stdio.h>\n\nint main() {\n    int n = 7;\n    // check n and print "even" or "odd"\n    return 0;\n}',
+        expected: "odd",
+        solution: '#include <stdio.h>\n\nint main() {\n    int n = 7;\n    if (n % 2 == 0) printf("even\\n");\n    else printf("odd\\n");\n    return 0;\n}' },
+      { title: "Reverse an Array", level: "Medium",
+        prompt: "Print the array {1,2,3,4,5} in reverse order, space-separated.",
+        starter: '#include <stdio.h>\n\nint main() {\n    int nums[5] = {1, 2, 3, 4, 5};\n    // print the array in reverse\n    return 0;\n}',
+        expected: "5 4 3 2 1",
+        solution: '#include <stdio.h>\n\nint main() {\n    int nums[5] = {1, 2, 3, 4, 5};\n    for (int i = 4; i >= 0; i--) {\n        printf("%d ", nums[i]);\n    }\n    printf("\\n");\n    return 0;\n}' },
+    ],
+    projects: [
+      { title: "Contact Book", level: "Beginner",
+        description: "Store a few names and phone numbers in parallel arrays and print them in a formatted list.",
+        features: ["Parallel arrays for names and numbers", "A loop to print all contacts", "A simple search by name", "Keep the contact count in a variable"],
+        starter: '#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char names[3][20] = {"Ada", "Grace", "Alan"};\n    char numbers[3][15] = {"111", "222", "333"};\n    // print and/or search contacts here\n    return 0;\n}' },
+      { title: "Basic Calculator", level: "Beginner",
+        description: "Read two numbers and an operator character, then print the result using a switch statement.",
+        features: ["scanf for two doubles and one char operator", "switch on the operator", "Handle divide-by-zero", "Print the result formatted to 2 decimal places"],
+        starter: '#include <stdio.h>\n\nint main() {\n    double a, b;\n    char op;\n    // scanf and switch go here\n    return 0;\n}' },
+    ],
+  },
+  {
+    id: "cpp",
+    video: { videoId: "vLnPwxZdW4Y", title: "C++ Tutorial for Beginners - Full Course", channel: "freeCodeCamp.org" },
+    name: "C++",
+    file: "main.cpp",
+    color: "#5A4FCF",
+    tagline: "C's performance with classes, templates, and a huge standard library.",
+    intro: "C++ extends C with object-oriented and generic programming while keeping low-level control. It's the language behind game engines, high-frequency trading systems, and performance-critical applications where both speed and structure matter.",
+    hello: '#include <iostream>\nint main() {\n    std::cout << "Hello, World!" << std::endl;\n}',
+    topics: [
+      { level: "Basics", title: "Variables & cout", desc: "std::cout streams values to standard output.",
+        code: '#include <iostream>\nint main() {\n    int age = 36;\n    std::cout << "Age: " << age << std::endl;\n}' },
+      { level: "Basics", title: "Loops & Vectors", desc: "std::vector is a dynamically sized array.",
+        code: '#include <vector>\nstd::vector<int> nums = {1, 2, 3};\nfor (int n : nums) std::cout << n << " ";' },
+      { level: "Basics", title: "Strings (std::string)", desc: "std::string manages its own memory, unlike C-style char arrays.",
+        code: '#include <string>\nstd::string name = "Ada";\nname += " Lovelace";\nstd::cout << name.length() << std::endl;' },
+      { level: "Intermediate", title: "Functions & References", desc: "A reference parameter lets a function modify the caller's variable.",
+        code: 'void increment(int &x) { x++; }\nint a = 5;\nincrement(a); // a is now 6' },
+      { level: "Intermediate", title: "Classes", desc: "Bundle data and behavior into one type.",
+        code: 'class Dog {\npublic:\n    void bark() { std::cout << "Woof!"; }\n};' },
+      { level: "Intermediate", title: "Templates", desc: "Write one function or class that works for any type.",
+        code: 'template <typename T>\nT maxVal(T a, T b) {\n    return (a > b) ? a : b;\n}' },
+      { level: "Advanced", title: "Inheritance & Polymorphism", desc: "virtual lets a subclass override behavior at runtime.",
+        code: 'class Animal {\npublic:\n    virtual void speak() { std::cout << "..."; }\n};\nclass Dog : public Animal {\npublic:\n    void speak() override { std::cout << "Woof!"; }\n};' },
+      { level: "Advanced", title: "Smart Pointers", desc: "unique_ptr frees its memory automatically when it goes out of scope.",
+        code: '#include <memory>\nstd::unique_ptr<int> p = std::make_unique<int>(42);' },
+      { level: "Advanced", title: "Operator Overloading", desc: "Give custom meaning to operators for your own types.",
+        code: 'struct Point {\n    int x, y;\n    Point operator+(const Point& p) {\n        return { x + p.x, y + p.y };\n    }\n};' },
+    ],
+    tips: [
+      "Prefer std::vector over raw arrays — it manages its own memory safely.",
+      "Use smart pointers (unique_ptr, shared_ptr) instead of raw new/delete to avoid leaks.",
+      "Mark overridden virtual functions with override — the compiler catches typos for you.",
+      "Pass large objects by const reference (const T&) to avoid expensive copies.",
+    ],
+    quiz: [
+      { q: "What does std::vector manage automatically that a raw array doesn't?", options: ["Its own memory/resizing", "Its own name", "Its own type", "Nothing"], answer: 0 },
+      { q: "What keyword marks a function as overriding a virtual method?", options: ["super", "override", "virtual again", "implements"], answer: 1 },
+      { q: "Why pass large objects as const T&?", options: ["It's required syntax", "To avoid an expensive copy", "To make them mutable", "It has no effect"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Sum Two Numbers", level: "Easy",
+        prompt: "Complete add so it returns the sum, then print the result of add(4, 5).",
+        starter: '#include <iostream>\n\nint add(int a, int b) {\n    // your code here\n    return 0;\n}\n\nint main() {\n    std::cout << add(4, 5) << std::endl;\n}',
+        expected: "9",
+        solution: '#include <iostream>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    std::cout << add(4, 5) << std::endl;\n}' },
+      { title: "Find Max in Vector", level: "Medium",
+        prompt: "Print the largest number in the vector nums.",
+        starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> nums = {4, 9, 2, 7, 5};\n    // find and print the max\n}',
+        expected: "9",
+        solution: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> nums = {4, 9, 2, 7, 5};\n    int maxVal = nums[0];\n    for (int n : nums) if (n > maxVal) maxVal = n;\n    std::cout << maxVal << std::endl;\n}' },
+      { title: "Rectangle Area Class", level: "Medium",
+        prompt: "Complete the Rectangle class's area() method, then print a 4x5 rectangle's area.",
+        starter: '#include <iostream>\n\nclass Rectangle {\npublic:\n    double w, h;\n    Rectangle(double w, double h) : w(w), h(h) {}\n    double area() {\n        // your code here\n        return 0;\n    }\n};\n\nint main() {\n    Rectangle r(4, 5);\n    std::cout << r.area() << std::endl;\n}',
+        expected: "20",
+        solution: '#include <iostream>\n\nclass Rectangle {\npublic:\n    double w, h;\n    Rectangle(double w, double h) : w(w), h(h) {}\n    double area() {\n        return w * h;\n    }\n};\n\nint main() {\n    Rectangle r(4, 5);\n    std::cout << r.area() << std::endl;\n}' },
+    ],
+    projects: [
+      { title: "Bank Account Simulator", level: "Intermediate",
+        description: "A class representing a bank account with deposit, withdraw, and balance-check methods.",
+        features: ["A BankAccount class with a private balance", "deposit() and withdraw() methods", "Prevent overdrawing the account", "A small main() that tests a few transactions"],
+        starter: 'class BankAccount {\nprivate:\n    double balance = 0;\npublic:\n    void deposit(double amt) { /* ... */ }\n    void withdraw(double amt) { /* ... */ }\n    double getBalance() { return balance; }\n};' },
+      { title: "Student Records with Vectors", level: "Intermediate",
+        description: "Store a list of students (name + grade) using a vector of structs, then print the class average.",
+        features: ["A Student struct with name and grade", "A std::vector<Student>", "A loop to compute the average grade", "Print each student alongside the class average"],
+        starter: 'struct Student {\n    std::string name;\n    double grade;\n};\n\nstd::vector<Student> students;\n// add students and compute the average here' },
+    ],
+  },
+  {
+    id: "sql",
+    video: { videoId: "HXV3zeQKqGY", title: "SQL Tutorial - Full Database Course for Beginners", channel: "freeCodeCamp.org" },
+    name: "SQL",
+    file: "query.sql",
+    color: "#2F8F6E",
+    tagline: "The universal language for asking questions of a database.",
+    intro: "SQL (Structured Query Language) is how you read, write, and shape data in relational databases like PostgreSQL, MySQL, and SQLite. It's declarative — you describe what you want, and the database figures out how to get it.",
+    hello: "SELECT 'Hello, World!' AS greeting;",
+    topics: [
+      { level: "Basics", title: "SELECT & WHERE", desc: "Filter rows down to the ones you need.",
+        code: 'SELECT name, age FROM users\nWHERE age > 18;' },
+      { level: "Basics", title: "INSERT & UPDATE", desc: "Add new rows or modify existing ones.",
+        code: "INSERT INTO users (name, age) VALUES ('Ada', 36);\nUPDATE users SET age = 37 WHERE name = 'Ada';" },
+      { level: "Basics", title: "ORDER BY & LIMIT", desc: "Sort results and cap how many rows come back.",
+        code: 'SELECT name, age FROM users\nORDER BY age DESC\nLIMIT 5;' },
+      { level: "Intermediate", title: "JOINs", desc: "Combine rows from two related tables.",
+        code: 'SELECT orders.id, users.name\nFROM orders\nJOIN users ON orders.user_id = users.id;' },
+      { level: "Intermediate", title: "GROUP BY & Aggregates", desc: "Summarize rows into groups with COUNT, SUM, AVG.",
+        code: 'SELECT department, COUNT(*) AS total\nFROM employees\nGROUP BY department;' },
+      { level: "Intermediate", title: "Views", desc: "Save a query as a virtual table you can reuse.",
+        code: 'CREATE VIEW adult_users AS\nSELECT * FROM users WHERE age >= 18;' },
+      { level: "Advanced", title: "Subqueries", desc: "Nest one query inside another.",
+        code: 'SELECT name FROM users\nWHERE id IN (SELECT user_id FROM orders WHERE total > 100);' },
+      { level: "Advanced", title: "Indexes", desc: "Speed up lookups on columns you filter or join on often.",
+        code: 'CREATE INDEX idx_users_email ON users(email);' },
+      { level: "Advanced", title: "Transactions", desc: "Group statements so they all succeed or all fail together.",
+        code: 'BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;' },
+    ],
+    tips: [
+      "SQL keywords aren't case-sensitive, but SELECT is the convention for readability.",
+      "NULL isn't equal to anything, not even NULL — use IS NULL, never = NULL.",
+      "Always test UPDATE/DELETE with a SELECT using the same WHERE clause first.",
+      "Indexes speed up reads but slow down writes — don't index every column.",
+    ],
+    quiz: [
+      { q: "How do you correctly check for a NULL value?", options: ["= NULL", "IS NULL", "== NULL", "NULL()"], answer: 1 },
+      { q: "Which clause groups rows for use with COUNT/SUM/AVG?", options: ["ORDER BY", "GROUP BY", "WHERE", "JOIN"], answer: 1 },
+      { q: "What's a safe habit before running UPDATE/DELETE?", options: ["Run it twice", "Test the same WHERE with SELECT first", "Skip WHERE for speed", "Disable indexes"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Find Adults", level: "Easy",
+        prompt: "Write a query to select all users older than 18 from the users table, ordered by age.",
+        starter: '-- write your query here\n',
+        solution: 'SELECT * FROM users\nWHERE age > 18\nORDER BY age;' },
+      { title: "Count Orders per Customer", level: "Medium",
+        prompt: "Write a query that counts how many orders each customer has, using JOIN and GROUP BY.",
+        starter: '-- write your query here\n',
+        solution: "SELECT customers.name, COUNT(orders.id) AS order_count\nFROM customers\nJOIN orders ON orders.customer_id = customers.id\nGROUP BY customers.name;" },
+      { title: "Top 3 Highest Paid", level: "Medium",
+        prompt: "Write a query returning the top 3 highest-paid employees by salary.",
+        starter: '-- write your query here\n',
+        solution: 'SELECT name, salary FROM employees\nORDER BY salary DESC\nLIMIT 3;' },
+    ],
+    projects: [
+      { title: "Library Database", level: "Intermediate",
+        description: "Design tables for a small library system and write a query joining them.",
+        features: ["books table (id, title, author)", "members table (id, name)", "loans table linking books and members with a due date", "A query listing overdue loans with member names"],
+        starter: 'CREATE TABLE books (id INT PRIMARY KEY, title TEXT, author TEXT);\nCREATE TABLE members (id INT PRIMARY KEY, name TEXT);\nCREATE TABLE loans (\n  id INT PRIMARY KEY,\n  book_id INT REFERENCES books(id),\n  member_id INT REFERENCES members(id),\n  due_date DATE\n);' },
+      { title: "Orders Report", level: "Intermediate",
+        description: "Given customers and orders tables, write a report of total spend per customer.",
+        features: ["JOIN customers and orders", "GROUP BY customer to SUM order totals", "ORDER BY total spend descending", "LIMIT to the top 5 customers"],
+        starter: 'SELECT customers.name, SUM(orders.total) AS total_spent\nFROM customers\nJOIN orders ON orders.customer_id = customers.id\n-- add GROUP BY, ORDER BY, LIMIT\n;' },
+    ],
+  },
+  {
+    id: "ai",
+    name: "AI",
+    video: { videoId: "WbzNRTTrX0g", title: "CS50: Intro to AI with Python - Lecture 0 (Search)", channel: "Harvard CS50 (freeCodeCamp.org)" },
+    file: "agent.py",
+    color: "#8E44AD",
+    tagline: "Search, knowledge, and decision-making - how machines reason and act.",
+    intro: "Artificial Intelligence is the broad science of building systems that perceive, reason, and act - from search algorithms that play chess to agents that plan routes and recommend products. It's the umbrella field that machine learning and data science both live under.",
+    hello: 'print("Hello, Agent!")',
+    topics: [
+      { level: "Basics", title: "What Is AI?", desc: "An agent loop: sense the environment, decide, then act.",
+        code: 'while True:\n    percept = sense_environment()\n    action = decide(percept)\n    act(action)' },
+      { level: "Basics", title: "Search Algorithms", desc: "Many AI problems boil down to searching a space of states for a goal.",
+        code: 'def bfs(start, goal, neighbors):\n    frontier = [start]\n    visited = {start}\n    while frontier:\n        node = frontier.pop(0)\n        if node == goal:\n            return True\n        for n in neighbors(node):\n            if n not in visited:\n                visited.add(n)\n                frontier.append(n)\n    return False' },
+      { level: "Intermediate", title: "Knowledge & Logic", desc: "Represent facts as statements so an agent can infer new ones.",
+        code: 'facts = {"rain": True}\nrules = [("rain", "wet_ground")]\nfor condition, conclusion in rules:\n    if facts.get(condition):\n        facts[conclusion] = True\nprint(facts)' },
+      { level: "Intermediate", title: "Search vs Learning", desc: "Classic AI searches a known model; machine learning learns the model from data.",
+        code: '# Classic AI: you write the rules\n# Machine Learning: the data writes the rules\nif approach == "classic":\n    use_handwritten_rules()\nelse:\n    learn_from_examples(data)' },
+      { level: "Advanced", title: "Adversarial Search (Minimax)", desc: "Game-playing AI looks ahead assuming the opponent plays optimally.",
+        code: 'def minimax(state, maximizing):\n    if game_over(state):\n        return score(state)\n    if maximizing:\n        return max(minimax(s, False) for s in moves(state))\n    return min(minimax(s, True) for s in moves(state))' },
+      { level: "Advanced", title: "Intro to Neural Networks", desc: "A neural network combines simple weighted units to approximate complex functions.",
+        code: 'output = activation(\n    sum(w * x for w, x in zip(weights, inputs)) + bias\n)' },
+    ],
+    tips: [
+      "AI is the umbrella field - Machine Learning and Data Science are tools within it, not separate subjects.",
+      "A search algorithm is only as good as its heuristic - a bad estimate of 'distance to goal' can be slower than brute force.",
+      "Not all AI involves learning from data - classic AI (search, logic, planning) writes rules by hand instead of learning them.",
+      "'Intelligent' doesn't mean 'conscious' - most AI systems are pattern-matching and optimization, not understanding.",
+    ],
+    quiz: [
+      { q: "Which best describes the relationship between AI, ML, and Data Science?", options: ["They are the same thing", "AI is the umbrella field; ML and Data Science are tools within it", "Data Science is the umbrella field", "ML came before AI existed"], answer: 1 },
+      { q: "What does a search algorithm look for?", options: ["A goal state in a space of possibilities", "A syntax error", "A database index", "A neural network's weights"], answer: 0 },
+      { q: "In minimax, what does the agent assume about the opponent?", options: ["They play randomly", "They play optimally against you", "They always attack first", "They skip turns"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Breadth-First Search", level: "Medium",
+        prompt: "Complete bfs so it returns True if goal is reachable from start.",
+        starter: 'def bfs(start, goal, neighbors):\n    frontier = [start]\n    visited = {start}\n    # your code here\n    return False',
+        solution: 'def bfs(start, goal, neighbors):\n    frontier = [start]\n    visited = {start}\n    while frontier:\n        node = frontier.pop(0)\n        if node == goal:\n            return True\n        for n in neighbors(node):\n            if n not in visited:\n                visited.add(n)\n                frontier.append(n)\n    return False' },
+      { title: "Simple Rule-Based Agent", level: "Easy",
+        prompt: "Add a rule so that if it's 'cold', the agent concludes it should 'wear_jacket'.",
+        starter: 'facts = {"cold": True}\nrules = [\n    # add your rule here\n]\nfor condition, conclusion in rules:\n    if facts.get(condition):\n        facts[conclusion] = True\nprint(facts)',
+        solution: 'facts = {"cold": True}\nrules = [\n    ("cold", "wear_jacket"),\n]\nfor condition, conclusion in rules:\n    if facts.get(condition):\n        facts[conclusion] = True\nprint(facts)' },
+    ],
+    projects: [
+      { title: "Tic-Tac-Toe Minimax Bot", level: "Intermediate",
+        description: "Build an unbeatable Tic-Tac-Toe AI using the minimax algorithm.",
+        features: ["Represent the board as a 3x3 grid", "A minimax function that scores each possible move", "The AI always picks the move with the best score", "Test it against a human player in the console"],
+        starter: 'def minimax(board, is_maximizing):\n    # base case: check for a winner\n    # recursive case: try every empty cell\n    pass' },
+      { title: "Simple Chatbot with Rules", level: "Beginner",
+        description: "A rule-based chatbot that matches keywords in user input to canned responses.",
+        features: ["A dictionary mapping keywords to responses", "A loop that reads user input", "A fallback response for unmatched input", "Type 'quit' to exit the loop"],
+        starter: 'responses = {\n    "hello": "Hi there!",\n    "bye": "Goodbye!",\n}\n\nwhile True:\n    text = input("You: ").lower()\n    # match text against responses.keys()' },
+    ],
+  },
+  {
+    id: "ml",
+    name: "Machine Learning",
+    video: { videoId: "i_LwzRVP7bg", title: "Machine Learning for Everybody - Full Course", channel: "freeCodeCamp.org" },
+    file: "model.py",
+    color: "#2E86AB",
+    tagline: "Teaching computers to find patterns in data instead of hand-coding rules.",
+    intro: "Machine Learning is the branch of AI where systems improve at a task by learning from examples instead of following hand-written rules. It powers spam filters, recommendation engines, image recognition, and most of what people mean today when they say 'AI'.",
+    hello: 'print("Hello, Model!")',
+    topics: [
+      { level: "Basics", title: "Supervised vs Unsupervised", desc: "Supervised learning uses labeled examples; unsupervised finds structure with no labels.",
+        code: '# Supervised: you have the answers already\nmodel.fit(X_train, y_train)\n\n# Unsupervised: no labels, just find structure\nclusters = model.fit_predict(X)' },
+      { level: "Basics", title: "Train/Test Split", desc: "Hold out data the model has never seen to check if it actually learned.",
+        code: 'from sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)' },
+      { level: "Intermediate", title: "Linear Regression", desc: "Fit a straight line that best predicts a continuous number.",
+        code: 'from sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nprint(model.predict(X_test))' },
+      { level: "Intermediate", title: "Classification with k-NN", desc: "Classify a new point by looking at its nearest labeled neighbors.",
+        code: 'from sklearn.neighbors import KNeighborsClassifier\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X_train, y_train)\nprint(model.score(X_test, y_test))' },
+      { level: "Advanced", title: "Overfitting & Underfitting", desc: "A model that memorizes training data fails to generalize to new data.",
+        code: '# High train accuracy, low test accuracy = overfitting\n# Low accuracy on both = underfitting\nprint(model.score(X_train, y_train), model.score(X_test, y_test))' },
+      { level: "Advanced", title: "Neural Networks with Keras", desc: "Stack layers of neurons to learn complex, non-linear patterns.",
+        code: 'from tensorflow import keras\nmodel = keras.Sequential([\n    keras.layers.Dense(16, activation="relu"),\n    keras.layers.Dense(1, activation="sigmoid"),\n])\nmodel.compile(optimizer="adam", loss="binary_crossentropy")' },
+    ],
+    tips: [
+      "More data usually beats a fancier algorithm - clean, sufficient data matters more than model choice.",
+      "Always evaluate on data the model has never seen - training accuracy alone is misleading.",
+      "Garbage in, garbage out - a model can only be as good as the data and labels it was trained on.",
+      "Accuracy isn't everything - for rare events (fraud, disease), precision and recall often matter more.",
+    ],
+    quiz: [
+      { q: "Why do we hold out a test set?", options: ["To make training faster", "To check if the model generalizes to unseen data", "It's required by Python", "To reduce file size"], answer: 1 },
+      { q: "What is overfitting?", options: ["The model is too simple", "The model memorizes training data but fails on new data", "The model trains too fast", "The dataset is too large"], answer: 1 },
+      { q: "Which is an example of unsupervised learning?", options: ["Predicting prices from labeled sales data", "Grouping customers into segments with no labels", "Classifying emails as spam using labeled examples", "A train/test split"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Split the Data", level: "Easy",
+        prompt: "Use train_test_split to create X_train, X_test, y_train, y_test with 25% held out for testing.",
+        starter: 'from sklearn.model_selection import train_test_split\n\n# X and y are already defined\n# your code here',
+        solution: 'from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)' },
+      { title: "Spot the Overfitting", level: "Medium",
+        prompt: "Given train_accuracy = 0.98 and test_accuracy = 0.61, print 'overfitting' if the gap is greater than 0.15.",
+        starter: 'train_accuracy = 0.98\ntest_accuracy = 0.61\n# your code here',
+        solution: 'train_accuracy = 0.98\ntest_accuracy = 0.61\nif train_accuracy - test_accuracy > 0.15:\n    print("overfitting")' },
+    ],
+    projects: [
+      { title: "House Price Predictor", level: "Beginner",
+        description: "Use linear regression on a small housing dataset to predict prices from square footage and bedrooms.",
+        features: ["Load a CSV with square footage, bedrooms, and price", "Split into train/test sets", "Fit a LinearRegression model", "Print predictions vs actual prices for the test set"],
+        starter: 'import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndata = pd.read_csv("houses.csv")\n# split features/target, train, and predict here' },
+      { title: "Customer Segmentation", level: "Intermediate",
+        description: "Use k-means clustering to group customers by spending habits with no labels.",
+        features: ["Load customer data (income, spending score)", "Use KMeans to find 3-5 clusters", "Plot the clusters with matplotlib", "Describe what each cluster seems to represent"],
+        starter: 'from sklearn.cluster import KMeans\n\n# X is a 2D array of [income, spending_score]\nkmeans = KMeans(n_clusters=4)\nlabels = kmeans.fit_predict(X)' },
+    ],
+  },
+  {
+    id: "datascience",
+    name: "Data Science",
+    video: { videoId: "CMEWVn1uZpQ", title: "Learn Python for Data Science - Full Course for Beginners", channel: "freeCodeCamp.org" },
+    file: "analysis.py",
+    color: "#D64550",
+    tagline: "Turning raw numbers into insight - cleaning, exploring, and visualizing data.",
+    intro: "Data Science is the practice of extracting insight from data: cleaning messy spreadsheets, exploring patterns, and communicating findings with visualizations and statistics. It sits between programming, statistics, and domain expertise - and Python's pandas and matplotlib libraries are its most common toolkit.",
+    hello: 'import pandas as pd\ndf = pd.DataFrame({"name": ["Ada"], "score": [95]})\nprint(df)',
+    topics: [
+      { level: "Basics", title: "DataFrames with pandas", desc: "A DataFrame is a table of rows and columns, like a spreadsheet in code.",
+        code: 'import pandas as pd\ndf = pd.DataFrame({\n    "name": ["Ada", "Grace"],\n    "score": [95, 88]\n})\nprint(df.head())' },
+      { level: "Basics", title: "Reading & Inspecting Data", desc: "Load a CSV and get a quick summary before doing anything else.",
+        code: 'df = pd.read_csv("scores.csv")\nprint(df.shape)\nprint(df.describe())' },
+      { level: "Intermediate", title: "Filtering & Cleaning", desc: "Real data has missing values and needs filtering before analysis.",
+        code: 'df = df.dropna()\nhigh_scorers = df[df["score"] > 90]\nprint(high_scorers)' },
+      { level: "Intermediate", title: "GroupBy & Aggregation", desc: "Summarize data by category, similar to SQL's GROUP BY.",
+        code: 'avg_by_class = df.groupby("class")["score"].mean()\nprint(avg_by_class)' },
+      { level: "Advanced", title: "Data Visualization", desc: "A chart reveals patterns that a table of numbers hides.",
+        code: 'import matplotlib.pyplot as plt\ndf["score"].hist()\nplt.title("Score Distribution")\nplt.show()' },
+      { level: "Advanced", title: "Correlation, Not Causation", desc: "Two variables moving together doesn't mean one causes the other.",
+        code: 'correlation = df["study_hours"].corr(df["score"])\nprint(correlation)  # a number, not proof of causation' },
+    ],
+    tips: [
+      "Always look at your raw data first - .head(), .describe(), and .info() catch more bugs than any fancy analysis.",
+      "Missing values are a decision, not an accident - dropping, filling, or flagging them all change your conclusions.",
+      "A correlation, even a strong one, never proves causation on its own.",
+      "The right chart type matters - a bar chart, line chart, and scatter plot each answer a different kind of question.",
+    ],
+    quiz: [
+      { q: "What is a pandas DataFrame most like?", options: ["A single number", "A table with rows and columns", "A website", "A loop"], answer: 1 },
+      { q: "What does groupby do?", options: ["Deletes duplicate rows", "Summarizes data by category", "Sorts columns alphabetically", "Connects to a database"], answer: 1 },
+      { q: "A strong correlation between two variables means:", options: ["One definitely causes the other", "They tend to move together, but causation isn't proven", "The data is clean", "Nothing useful"], answer: 1 },
+    ],
+    exercises: [
+      { title: "Filter High Scorers", level: "Easy",
+        prompt: "Given df with a 'score' column, create high_scorers containing only rows where score > 90.",
+        starter: 'import pandas as pd\ndf = pd.DataFrame({"name": ["Ada","Grace","Alan"], "score": [95, 82, 91]})\n# your code here\nhigh_scorers = df\nprint(high_scorers)',
+        solution: 'import pandas as pd\ndf = pd.DataFrame({"name": ["Ada","Grace","Alan"], "score": [95, 82, 91]})\nhigh_scorers = df[df["score"] > 90]\nprint(high_scorers)' },
+      { title: "Average by Group", level: "Medium",
+        prompt: "Compute the average score per 'team' using groupby.",
+        starter: 'import pandas as pd\ndf = pd.DataFrame({"team": ["A","A","B"], "score": [80, 90, 70]})\n# your code here',
+        solution: 'import pandas as pd\ndf = pd.DataFrame({"team": ["A","A","B"], "score": [80, 90, 70]})\nprint(df.groupby("team")["score"].mean())' },
+    ],
+    projects: [
+      { title: "COVID Trend Analyzer (mini)", level: "Beginner",
+        description: "Load a small time-series CSV of case counts and plot the trend over time.",
+        features: ["Read a CSV with date and case_count columns", "Parse dates with pd.to_datetime", "Plot cases over time with matplotlib", "Print the day with the highest case count"],
+        starter: 'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("covid.csv")\ndf["date"] = pd.to_datetime(df["date"])\n# plot and analyze here' },
+      { title: "Movie Ratings Explorer", level: "Intermediate",
+        description: "Explore a movie ratings dataset to find the highest-rated genres.",
+        features: ["Load ratings and movies CSVs and merge them", "Group by genre and compute average rating", "Filter out genres with very few ratings", "Print the top 5 genres by average rating"],
+        starter: 'import pandas as pd\n\nratings = pd.read_csv("ratings.csv")\nmovies = pd.read_csv("movies.csv")\nmerged = ratings.merge(movies, on="movie_id")\n# group, filter, and sort here' },
+    ],
+  },
+];
+
+
+/* ============================================================
+   ~/learn.dev — app logic
+   ============================================================ */
+
+const HERO_LINES = [
+  'print("Hello, World!")  # Python',
+  'System.out.println("Hello!");  // Java',
+  'console.log("Hello, World!");  // JavaScript',
+  '<h1>Hello, World!</h1>  <!-- HTML -->',
+  'h1 { color: teal; }  /* CSS */',
+  'printf("Hello, World!\\n");  // C',
+  'std::cout << "Hello, World!";  // C++',
+  "SELECT 'Hello, World!';  -- SQL",
+  'model.fit(X_train, y_train)  # Machine Learning',
+  'df.groupby("team")["score"].mean()  # Data Science',
+];
+
+const state = {
+  progress: new Set(),          // "langId::topicIndex"
+  quiz: {},                     // langId -> { qIndex: selectedOptionIndex }
+  pendingScrollTopic: null,
+};
+
+const TOTAL_TOPICS = LANGUAGES.reduce((sum, l) => sum + l.topics.length, 0);
+
+/* ---------------- utilities ---------------- */
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function hljsLang(id) {
+  return { html: "xml", cpp: "cpp", c: "c", sql: "sql", css: "css", java: "java", javascript: "javascript", python: "python" }[id] || "plaintext";
+}
+
+function parseHash() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (parts.length === 0) return { view: "home" };
+  const lang = LANGUAGES.find((l) => l.id === parts[0]);
+  if (!lang) return { view: "home" };
+  const sub = parts[1] || "overview";
+  return { view: "lang", langId: lang.id, sub };
+}
+
+function navigate(hash) { location.hash = hash; }
+
+/* ---------------- topbar tabs ---------------- */
+
+function renderTabbar(route) {
+  const bar = $("#tabbar");
+  const homeActive = route.view === "home";
+  let html = `<button class="tab ${homeActive ? "active" : ""}" data-nav="#/" style="--tab-color:var(--accent)">
+      <span class="tab-dot"></span>~/
+    </button>`;
+  LANGUAGES.forEach((lang, i) => {
+    const active = route.view === "lang" && route.langId === lang.id;
+    html += `<button class="tab ${active ? "active" : ""}" data-nav="#/${lang.id}" style="--tab-color:${lang.color}; animation-delay:${i * 0.03}s">
+        <span class="tab-dot" style="background:${lang.color}"></span>${lang.name}
+      </button>`;
+  });
+  bar.innerHTML = html;
+  $$("[data-nav]", bar).forEach((b) => b.addEventListener("click", () => navigate(b.dataset.nav)));
+}
+
+/* ---------------- sidebar file tree ---------------- */
+
+function renderSidebar(route) {
+  const tree = $("#sidebarTree");
+  let html = "";
+  LANGUAGES.forEach((lang) => {
+    const active = route.view === "lang" && route.langId === lang.id;
+    html += `<button class="tree-lang ${active ? "active" : ""}" data-nav="#/${lang.id}">
+        <span class="dot" style="background:${lang.color}"></span>${lang.name}<span class="ext">${lang.file}</span>
+      </button>`;
+    if (active) {
+      html += `<div class="tree-topics">`;
+      lang.topics.forEach((t, i) => {
+        const topicActive = route.sub === "topics";
+        html += `<button class="tree-topic" data-scroll-nav="#/${lang.id}/topics" data-idx="${i}">${t.title}</button>`;
+      });
+      html += `</div>`;
+    }
+  });
+  tree.innerHTML = html;
+  $$("[data-nav]", tree).forEach((b) => b.addEventListener("click", () => navigate(b.dataset.nav)));
+  $$("[data-scroll-nav]", tree).forEach((b) =>
+    b.addEventListener("click", () => {
+      state.pendingScrollTopic = Number(b.dataset.idx);
+      navigate(b.dataset.scrollNav);
+      if (window.innerWidth <= 860) $("#sidebar").classList.remove("open");
+    })
+  );
+}
+
+/* ---------------- code block + copy ---------------- */
+
+function codeBlock(code, langId, label) {
+  const id = "code-" + Math.random().toString(36).slice(2, 9);
+  return `<div class="code-block">
+      <div class="code-block-bar">
+        <span>${escapeHtml(label || "")}</span>
+        <button class="copy-btn" data-copy-target="${id}">copy</button>
+      </div>
+      <pre><code id="${id}" class="language-${hljsLang(langId)}">${escapeHtml(code)}</code></pre>
+    </div>`;
+}
+
+function attachCopyButtons() {
+  $$("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const codeEl = document.getElementById(btn.dataset.copyTarget);
+      const text = codeEl ? codeEl.textContent : "";
+      navigator.clipboard?.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "copied";
+        setTimeout(() => (btn.textContent = old), 1200);
+      });
+    });
+  });
+}
+
+/* ---------------- home view ---------------- */
+
+function renderHome() {
+  const content = $("#content");
+  content.innerHTML = `
+    <section class="hero">
+      <p class="hero-eyebrow">// 11 tracks, one file tree</p>
+      <h1>Learn to code, one language at a time.</h1>
+      <p class="lede">Short lessons, real code, and a console you can actually type in — for 8 programming languages, plus AI, Machine Learning, and Data Science.</p>
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <div class="terminal-line" id="heroTyping"></div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-nav="#/python">Start with Python →</button>
+        <button class="btn btn-ghost" id="heroSearchBtn">Search all lessons</button>
+      </div>
+    </section>
+
+    <p class="grid-label">// choose a language</p>
+    <div class="lang-grid">
+      ${LANGUAGES.map(
+        (lang) => `
+        <button class="lang-card" data-nav="#/${lang.id}" style="--card-color:${lang.color}">
+          <div class="file-row"><span class="dot"></span>${lang.file}</div>
+          <h3>${lang.name}</h3>
+          <p>${lang.tagline}</p>
+        </button>`
+      ).join("")}
+    </div>
+  `;
+  $$("[data-nav]", content).forEach((b) => b.addEventListener("click", () => navigate(b.dataset.nav)));
+  $("#heroSearchBtn").addEventListener("click", openPalette);
+  startHeroTyping();
+}
+
+let heroTimer = null;
+function startHeroTyping() {
+  clearTimeout(heroTimer);
+  const el = $("#heroTyping");
+  if (!el) return;
+  let lineIdx = 0, charIdx = 0, deleting = false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    el.textContent = HERO_LINES[0];
+    return;
+  }
+  function tick() {
+    if (!document.body.contains(el)) return;
+    const line = HERO_LINES[lineIdx];
+    if (!deleting) {
+      charIdx++;
+      el.innerHTML = escapeHtml(line.slice(0, charIdx)) + '<span class="terminal-caret"></span>';
+      if (charIdx === line.length) { deleting = true; heroTimer = setTimeout(tick, 1400); return; }
+      heroTimer = setTimeout(tick, 34);
+    } else {
+      charIdx--;
+      el.innerHTML = escapeHtml(line.slice(0, charIdx)) + '<span class="terminal-caret"></span>';
+      if (charIdx === 0) { deleting = false; lineIdx = (lineIdx + 1) % HERO_LINES.length; heroTimer = setTimeout(tick, 300); return; }
+      heroTimer = setTimeout(tick, 16);
+    }
+  }
+  tick();
+}
+
+/* ---------------- language page ---------------- */
+
+function renderLangPage(langId, sub) {
+  const lang = LANGUAGES.find((l) => l.id === langId);
+  const content = $("#content");
+  const doneInLang = lang.topics.filter((_, i) => state.progress.has(`${lang.id}::${i}`)).length;
+
+  const head = `
+    <p class="breadcrumb"><b>~/learn.dev</b> / languages / <b>${lang.id}</b></p>
+    <div class="page-head">
+      <h1>${lang.name}</h1>
+      <span class="lang-badge" style="--card-color:${lang.color}; background:${lang.color}">${lang.file}</span>
+    </div>
+    <p class="page-tagline">${lang.intro}</p>
+    <div class="subtabs">
+      ${["overview", "topics", "tryit", "practice", "projects", "tips", "quiz"]
+        .map(
+          (s) =>
+            `<button class="subtab ${sub === s ? "active" : ""}" data-nav="#/${lang.id}/${s}" style="--card-color:${lang.color}">${
+              { overview: "Overview", topics: "Topics", tryit: "Try it", practice: "Practice", projects: "Projects", tips: "Tips", quiz: "Quiz" }[s]
+            }</button>`
+        )
+        .join("")}
+    </div>
+  `;
+
+  let body = "";
+  if (sub === "overview") body = overviewHtml(lang);
+  else if (sub === "topics") body = topicsHtml(lang);
+  else if (sub === "tryit") body = tryitHtml(lang);
+  else if (sub === "practice") body = practiceHtml(lang);
+  else if (sub === "projects") body = projectsHtml(lang);
+  else if (sub === "tips") body = tipsHtml(lang);
+  else if (sub === "quiz") body = quizHtml(lang);
+  else body = overviewHtml(lang);
+
+  content.innerHTML = head + body;
+
+  $$("[data-nav]", content).forEach((b) => b.addEventListener("click", () => navigate(b.dataset.nav)));
+  wireInteractiveBits(lang, sub);
+
+  if (state.pendingScrollTopic !== null && sub === "topics") {
+    const idx = state.pendingScrollTopic;
+    state.pendingScrollTopic = null;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`topic-${lang.id}-${idx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.style.borderColor = lang.color;
+        setTimeout(() => (el.style.borderColor = ""), 1600);
+      }
+    });
+  }
+}
+
+function overviewHtml(lang) {
+  const video = lang.video
+    ? `<p class="grid-label" style="margin:26px 0 12px">// video lesson</p>
+       <div class="video-embed">
+         <div class="video-frame">
+           <iframe src="https://www.youtube.com/embed/${lang.video.videoId}" title="${escapeHtml(lang.video.title)}" loading="lazy" allowfullscreen></iframe>
+         </div>
+         <p class="video-caption">${escapeHtml(lang.video.title)} <span>— ${escapeHtml(lang.video.channel)}</span></p>
+       </div>`
+    : "";
+  return `
+    <div class="panel panel-pad">
+      <p class="grid-label" style="margin-bottom:14px">// hello, ${lang.name}</p>
+      ${codeBlock(lang.hello, lang.id, lang.file)}
+      ${video}
+      <p class="grid-label" style="margin:26px 0 12px">// jump in</p>
+      <div class="lang-grid">
+        <button class="lang-card" data-nav="#/${lang.id}/topics" style="--card-color:${lang.color}"><h3>Topics</h3><p>${lang.topics.length} lessons, basics to advanced.</p></button>
+        <button class="lang-card" data-nav="#/${lang.id}/tryit" style="--card-color:${lang.color}"><h3>Try it</h3><p>Edit and run code in the console.</p></button>
+        <button class="lang-card" data-nav="#/${lang.id}/practice" style="--card-color:${lang.color}"><h3>Practice</h3><p>${(lang.exercises || []).length} coding exercises to check yourself.</p></button>
+        <button class="lang-card" data-nav="#/${lang.id}/projects" style="--card-color:${lang.color}"><h3>Projects</h3><p>${(lang.projects || []).length} mini project briefs to build.</p></button>
+        <button class="lang-card" data-nav="#/${lang.id}/tips" style="--card-color:${lang.color}"><h3>Tips</h3><p>Common mistakes and how to avoid them.</p></button>
+        <button class="lang-card" data-nav="#/${lang.id}/quiz" style="--card-color:${lang.color}"><h3>Quiz</h3><p>Check what stuck with 3 quick questions.</p></button>
+      </div>
+    </div>
+  `;
+}
+
+function practiceHtml(lang) {
+  const exercises = lang.exercises || [];
+  if (!exercises.length) return `<div class="panel panel-pad"><p>No exercises yet for ${lang.name}.</p></div>`;
+  let html = `<div class="panel panel-pad">`;
+  exercises.forEach((ex, i) => {
+    const key = `${lang.id}:${i}`;
+    html += `<div class="practice-item">
+      <div class="practice-head">
+        <h5>${i + 1}. ${ex.title}</h5>
+        <span class="practice-badge" style="background:${lang.color}">${ex.level}</span>
+      </div>
+      <p class="practice-prompt">${ex.prompt}</p>
+      <div class="console-wrap">
+        <textarea id="ex-code-${lang.id}-${i}" spellcheck="false">${escapeHtml(ex.starter)}</textarea>
+        <div class="console-toolbar">
+          <button class="run-btn" data-run-exercise="${key}" style="background:${lang.color}">▶ Run</button>
+          <span class="hint">${runHint(lang)}</span>
+        </div>
+      </div>
+      <div class="output" id="ex-output-${lang.id}-${i}">// output will appear here</div>
+      <details class="solution-toggle">
+        <summary>Show solution</summary>
+        ${codeBlock(ex.solution, lang.id, lang.file)}
+      </details>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function projectsHtml(lang) {
+  const projects = lang.projects || [];
+  if (!projects.length) return `<div class="panel panel-pad"><p>No project briefs yet for ${lang.name}.</p></div>`;
+  let html = `<div class="panel panel-pad">`;
+  projects.forEach((p) => {
+    html += `<div class="practice-item">
+      <div class="practice-head">
+        <h5>${p.title}</h5>
+        <span class="practice-badge" style="background:${lang.color}">${p.level}</span>
+      </div>
+      <p class="practice-prompt">${p.description}</p>
+      <ul class="tips-list" style="margin-bottom:14px">
+        ${p.features.map((f) => `<li><span class="flag" style="color:${lang.color}">▸</span><span>${f}</span></li>`).join("")}
+      </ul>
+      ${codeBlock(p.starter, lang.id, "starter." + lang.file.split(".").pop())}
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function topicsHtml(lang) {
+  const levels = ["Basics", "Intermediate", "Advanced"];
+  const doneCount = lang.topics.filter((_, i) => state.progress.has(`${lang.id}::${i}`)).length;
+  let html = `<div class="panel panel-pad">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" style="width:${(doneCount / lang.topics.length) * 100}%; background:${lang.color}"></div></div>
+      <span class="progress-text">${doneCount}/${lang.topics.length} done</span>
+    </div>`;
+  levels.forEach((level) => {
+    const topicsInLevel = lang.topics.map((t, i) => ({ ...t, i })).filter((t) => t.level === level);
+    if (!topicsInLevel.length) return;
+    html += `<div class="topic-group"><h4>${level}</h4>`;
+    topicsInLevel.forEach((t) => {
+      const key = `${lang.id}::${t.i}`;
+      const checked = state.progress.has(key) ? "checked" : "";
+      html += `<div class="topic" id="topic-${lang.id}-${t.i}" style="transition:border-color 0.3s ease">
+          <h5>${t.title}</h5>
+          <p>${t.desc}</p>
+          ${codeBlock(t.code, lang.id, lang.file)}
+          <label class="topic-check" style="margin-top:10px">
+            <input type="checkbox" data-progress-key="${key}" ${checked}> mark as done
+          </label>
+        </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function runHint(lang) {
+  if (lang.id === "javascript") return "Runs live in your browser.";
+  if (lang.id === "html") return "Renders live below.";
+  if (lang.id === "css") return "Renders live below on sample markup.";
+  return `Preview only — copy to a local ${lang.name} environment to execute.`;
+}
+
+function tryitHtml(lang) {
+  return `<div class="panel panel-pad">
+      <p class="grid-label" style="margin-bottom:12px">// ${lang.file} — edit freely</p>
+      <div class="console-wrap">
+        <textarea id="tryitCode" spellcheck="false">${escapeHtml(lang.hello)}</textarea>
+        <div class="console-toolbar">
+          <button class="run-btn" id="runBtn" style="background:${lang.color}">▶ Run</button>
+          <span class="hint">${runHint(lang)}</span>
+        </div>
+      </div>
+      <div class="output" id="output">// output will appear here</div>
+    </div>`;
+}
+
+function tipsHtml(lang) {
+  return `<div class="panel panel-pad">
+      <ul class="tips-list">
+        ${lang.tips.map((tip) => `<li><span class="flag">TIP</span><span>${tip}</span></li>`).join("")}
+      </ul>
+    </div>`;
+}
+
+function quizHtml(lang) {
+  const answers = state.quiz[lang.id] || {};
+  let correctCount = 0;
+  lang.quiz.forEach((q, i) => { if (answers[i] === q.answer) correctCount++; });
+  const answeredCount = Object.keys(answers).length;
+
+  let html = `<div class="panel panel-pad">
+    <p class="quiz-score">${answeredCount === lang.quiz.length ? `Score: ${correctCount}/${lang.quiz.length}` : "Answer all questions to see your score."}</p>`;
+  lang.quiz.forEach((q, qi) => {
+    const selected = answers[qi];
+    html += `<div class="quiz-q">
+        <p class="qtext">${qi + 1}. ${q.q}</p>
+        <div class="quiz-opts">
+          ${q.options
+            .map((opt, oi) => {
+              let cls = "";
+              if (selected !== undefined) {
+                if (oi === q.answer) cls = "correct";
+                else if (oi === selected) cls = "wrong";
+              }
+              return `<button class="quiz-opt ${cls}" data-quiz="${lang.id}:${qi}:${oi}" ${selected !== undefined ? "disabled" : ""}>${opt}</button>`;
+            })
+            .join("")}
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function runInto(outputEl, lang, code, exercise) {
+  outputEl.innerHTML = "";
+  outputEl.classList.add("has-content");
+
+  if (lang.id === "javascript") {
+    const logs = [];
+    const originalLog = console.log;
+    console.log = (...args) => logs.push(args.map((a) => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" "));
+    try {
+      const result = new Function(code)();
+      if (result !== undefined) logs.push(String(result));
+    } catch (e) {
+      logs.push("⚠ " + e.message);
+    } finally {
+      console.log = originalLog;
+    }
+    const actual = logs.join("\n");
+    if (exercise && exercise.expected !== undefined) {
+      const pass = actual.trim() === exercise.expected.trim();
+      outputEl.textContent = (pass ? "✅ Correct!\n\n" : "❌ Not quite — check your output below.\n\n") + (actual || "// no output");
+    } else {
+      outputEl.textContent = actual || "// ran with no output";
+    }
+    return;
+  }
+
+  if (lang.id === "html") {
+    const iframe = document.createElement("iframe");
+    iframe.className = "preview-frame";
+    iframe.setAttribute("sandbox", "");
+    outputEl.appendChild(iframe);
+    iframe.srcdoc = code;
+    return;
+  }
+
+  if (lang.id === "css") {
+    const sample = (exercise && exercise.previewHtml) || lang.previewHtml || "<h1>Hello, World!</h1>";
+    const iframe = document.createElement("iframe");
+    iframe.className = "preview-frame";
+    iframe.setAttribute("sandbox", "");
+    outputEl.appendChild(iframe);
+    iframe.srcdoc = `<style>body{margin:0;padding:16px;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:180px;box-sizing:border-box;}${code}</style>${sample}`;
+    return;
+  }
+
+  // Non-executable languages: preview-only message
+  let msg = `▶ ${lang.name} can't execute in-browser. Copy this into a local ${lang.name} environment (or an online compiler) to run it.`;
+  if (exercise && exercise.expected !== undefined) {
+    msg += `\n\nExpected output:\n${exercise.expected}`;
+  }
+  outputEl.textContent = msg;
+}
+
+function wireInteractiveBits(lang, sub) {
+  const content = $("#content");
+  attachCopyButtons();
+
+  $$("[data-progress-key]", content).forEach((cb) => {
+    cb.addEventListener("change", () => {
+      if (cb.checked) state.progress.add(cb.dataset.progressKey);
+      else state.progress.delete(cb.dataset.progressKey);
+      updateFooterProgress();
+      const bar = $(".progress-fill", content);
+      const text = $(".progress-text", content);
+      if (bar) {
+        const done = lang.topics.filter((_, i) => state.progress.has(`${lang.id}::${i}`)).length;
+        bar.style.width = `${(done / lang.topics.length) * 100}%`;
+        text.textContent = `${done}/${lang.topics.length} done`;
+      }
+    });
+  });
+
+  const runBtn = $("#runBtn", content);
+  if (runBtn) {
+    runBtn.addEventListener("click", () => {
+      runInto($("#output"), lang, $("#tryitCode").value, null);
+    });
+  }
+
+  $$("[data-run-exercise]", content).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [exLangId, idxStr] = btn.dataset.runExercise.split(":");
+      const idx = Number(idxStr);
+      const ex = (lang.exercises || [])[idx];
+      const codeEl = document.getElementById(`ex-code-${lang.id}-${idx}`);
+      const outEl = document.getElementById(`ex-output-${lang.id}-${idx}`);
+      if (codeEl && outEl) runInto(outEl, lang, codeEl.value, ex);
+    });
+  });
+
+  $$("[data-quiz]", content).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [langId, qi, oi] = btn.dataset.quiz.split(":").map((v, idx) => (idx === 0 ? v : Number(v)));
+      if (!state.quiz[langId]) state.quiz[langId] = {};
+      state.quiz[langId][qi] = oi;
+      renderLangPage(lang.id, "quiz");
+    });
+  });
+}
+
+/* ---------------- progress footer ---------------- */
+
+function updateFooterProgress() {
+  const el = $("#footerProgress");
+  if (el) el.textContent = `${state.progress.size}/${TOTAL_TOPICS} lessons checked off`;
+}
+
+/* ---------------- command palette ---------------- */
+
+let searchIndex = [];
+function buildSearchIndex() {
+  searchIndex = [];
+  LANGUAGES.forEach((lang) => {
+    lang.topics.forEach((t, i) => {
+      searchIndex.push({ langId: lang.id, langName: lang.name, color: lang.color, title: t.title, desc: t.desc, topicIndex: i });
+    });
+  });
+}
+
+function openPalette() {
+  $("#paletteOverlay").hidden = false;
+  const input = $("#paletteInput");
+  input.value = "";
+  renderPaletteResults("");
+  setTimeout(() => input.focus(), 10);
+}
+function closePalette() { $("#paletteOverlay").hidden = true; }
+
+function renderPaletteResults(query) {
+  const q = query.trim().toLowerCase();
+  const results = q
+    ? searchIndex.filter((r) => r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.langName.toLowerCase().includes(q)).slice(0, 30)
+    : searchIndex.slice(0, 10);
+  const box = $("#paletteResults");
+  if (!results.length) {
+    box.innerHTML = `<div class="palette-empty">No lessons match "${escapeHtml(query)}"</div>`;
+    return;
+  }
+  box.innerHTML = results
+    .map(
+      (r, i) => `<button class="palette-item ${i === 0 ? "sel" : ""}" data-lang="${r.langId}" data-idx="${r.topicIndex}">
+        <span class="dot" style="background:${r.color}"></span>${r.title}
+        <span class="meta">${r.langName}</span>
+      </button>`
+    )
+    .join("");
+  $$(".palette-item", box).forEach((b) =>
+    b.addEventListener("click", () => {
+      state.pendingScrollTopic = Number(b.dataset.idx);
+      navigate(`#/${b.dataset.lang}/topics`);
+      closePalette();
+    })
+  );
+}
+
+/* ---------------- theme ---------------- */
+
+function toggleTheme() {
+  document.documentElement.classList.toggle("dark");
+  const dark = document.documentElement.classList.contains("dark");
+  $("#themeToggle").textContent = dark ? "☀" : "◐";
+}
+
+/* ---------------- main render ---------------- */
+
+function render() {
+  const route = parseHash();
+  renderTabbar(route);
+  renderSidebar(route);
+  if (route.view === "home") renderHome();
+  else renderLangPage(route.langId, route.sub);
+  $$("pre code").forEach((el) => { try { hljs.highlightElement(el); } catch (e) {} });
+  updateFooterProgress();
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+/* ---------------- wire up global controls ---------------- */
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", () => {
+  buildSearchIndex();
+  render();
+
+  $("#themeToggle").addEventListener("click", toggleTheme);
+  $("#sidebarToggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+  $("#searchTrigger").addEventListener("click", openPalette);
+  $("#paletteInput").addEventListener("input", (e) => renderPaletteResults(e.target.value));
+  $("#paletteOverlay").addEventListener("click", (e) => { if (e.target.id === "paletteOverlay") closePalette(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      e.preventDefault();
+      openPalette();
+    } else if (e.key === "Escape") {
+      closePalette();
+    }
+  });
+});
+
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

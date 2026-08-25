@@ -1,0 +1,17 @@
+{
+  "name": "~/learn.dev — Learn to Code",
+  "short_name": "learn.dev",
+  "description": "Learn Python, Java, JavaScript, HTML, CSS, C, C++, SQL, AI, Machine Learning and Data Science with hands-on lessons.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#EDEFEA",
+  "theme_color": "#3C8C6E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
